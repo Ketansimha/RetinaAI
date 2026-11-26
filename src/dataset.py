@@ -6,7 +6,12 @@ import torch
 
 from torch.utils.data import Dataset
 
-from src.preprocessing import preprocess_image
+from src.preprocessing import (
+    preprocess_image,
+    IMAGE_SIZE,
+    IMAGENET_MEAN,
+    IMAGENET_STD
+)
 
 from src.augmentation import (
     get_train_transforms,
@@ -17,17 +22,17 @@ from src.augmentation import (
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
-# --------------------------------------------------
-# 1. Custom retinal dataset
-# --------------------------------------------------
-
 class RetinalDataset(Dataset):
 
     def __init__(
         self,
         csv_file,
         project_root=PROJECT_ROOT,
-        training=False
+        training=False,
+        image_size=IMAGE_SIZE,
+        mean=IMAGENET_MEAN,
+        std=IMAGENET_STD,
+        augment=True
     ):
 
         self.project_root = Path(project_root)
@@ -37,6 +42,8 @@ class RetinalDataset(Dataset):
         self.df = pd.read_csv(self.csv_file)
 
         self.training = training
+
+        self.image_size = image_size
 
         required_columns = {
             "image_path",
@@ -54,25 +61,24 @@ class RetinalDataset(Dataset):
 
         if training:
 
-            self.transform = get_train_transforms()
+            self.transform = get_train_transforms(
+                mean=mean,
+                std=std,
+                augment=augment
+            )
 
         else:
 
-            self.transform = get_eval_transforms()
+            self.transform = get_eval_transforms(
+                mean=mean,
+                std=std
+            )
 
-
-    # --------------------------------------------------
-    # 2. Return dataset size
-    # --------------------------------------------------
 
     def __len__(self):
 
         return len(self.df)
 
-
-    # --------------------------------------------------
-    # 3. Load individual image
-    # --------------------------------------------------
 
     def __getitem__(self, index):
 
@@ -85,10 +91,11 @@ class RetinalDataset(Dataset):
 
         label = int(row["label"])
 
-        # Apply deterministic preprocessing
-        image = preprocess_image(image_path)
+        image = preprocess_image(
+            image_path,
+            target_size=self.image_size
+        )
 
-        # Apply training or evaluation transformations
         image = self.transform(image)
 
         label = torch.tensor(

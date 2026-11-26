@@ -1,0 +1,46 @@
+
+# Project configuration
+project_name: retinal_disease_classification
+
+# Experiment configuration
+experiment_name: custom_cnn_baseline
+
+# Model configuration
+model:
+  name: custom_cnn
+  num_classes: 9
+  pretrained: false
+  dropout: 0.3
+
+# Dataset configuration
+data:
+  batch_size: 16
+  num_workers: 2
+  augment: true
+
+# Training configuration
+training:
+  epochs: 25
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  weighted_loss: false
+  label_smoothing: 0.0
+  mixed_precision: true
+  random_seed: 42
+  device: auto
+
+# Learning rate scheduler
+scheduler:
+  factor: 0.5
+  patience: 2
+  min_lr: 0.000001
+
+# Early stopping
+early_stopping:
+  patience: 5
+  min_delta: 0.0001
+
+# Output directories
+output:
+  models_dir: models
+  results_dir: results/experiments

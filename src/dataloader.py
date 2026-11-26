@@ -7,22 +7,31 @@ from torch.utils.data import DataLoader
 
 from src.dataset import RetinalDataset
 
+from src.preprocessing import (
+    IMAGE_SIZE,
+    IMAGENET_MEAN,
+    IMAGENET_STD
+)
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-
-SPLIT_DIR = PROJECT_ROOT / "data" / "splits"
 
 RANDOM_SEED = 42
 
 
 # --------------------------------------------------
-# Create DataLoaders
+# Create configurable DataLoaders
 # --------------------------------------------------
 
 def create_dataloaders(
     batch_size=8,
     num_workers=0,
-    project_root=PROJECT_ROOT
+    project_root=PROJECT_ROOT,
+    image_size=IMAGE_SIZE,
+    mean=IMAGENET_MEAN,
+    std=IMAGENET_STD,
+    augment=True,
+    random_seed=RANDOM_SEED
 ):
 
     project_root = Path(project_root)
@@ -31,53 +40,62 @@ def create_dataloaders(
         project_root / "data" / "splits"
     )
 
+    common_config = {
+        "project_root": project_root,
+        "image_size": image_size,
+        "mean": mean,
+        "std": std
+    }
+
     train_dataset = RetinalDataset(
         csv_file=split_dir / "train.csv",
-        project_root=project_root,
-        training=True
+        training=True,
+        augment=augment,
+        **common_config
     )
 
     val_dataset = RetinalDataset(
         csv_file=split_dir / "validation.csv",
-        project_root=project_root,
-        training=False
+        training=False,
+        **common_config
     )
 
     test_dataset = RetinalDataset(
         csv_file=split_dir / "test.csv",
-        project_root=project_root,
-        training=False
+        training=False,
+        **common_config
     )
 
     generator = torch.Generator()
 
-    generator.manual_seed(RANDOM_SEED)
+    generator.manual_seed(random_seed)
 
     pin_memory = torch.cuda.is_available()
 
+    loader_config = {
+        "batch_size": batch_size,
+        "num_workers": num_workers,
+        "pin_memory": pin_memory,
+        "persistent_workers": num_workers > 0
+    }
+
     train_loader = DataLoader(
         train_dataset,
-        batch_size=batch_size,
         shuffle=True,
-        num_workers=num_workers,
-        pin_memory=pin_memory,
-        generator=generator
+        generator=generator,
+        **loader_config
     )
 
     val_loader = DataLoader(
         val_dataset,
-        batch_size=batch_size,
         shuffle=False,
-        num_workers=num_workers,
-        pin_memory=pin_memory
+        **loader_config
     )
 
     test_loader = DataLoader(
         test_dataset,
-        batch_size=batch_size,
         shuffle=False,
-        num_workers=num_workers,
-        pin_memory=pin_memory
+        **loader_config
     )
 
     return (

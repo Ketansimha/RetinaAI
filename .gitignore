@@ -46,3 +46,12 @@ results/plots/preprocessing_comparison.png
 results/plots/augmentation_comparison.png
 results/metrics/
 data/splits/
+
+# Training artifacts
+results/experiments/
+*.pth
+*.pt
+*.ckpt
+
+# Cloud transfer archives
+retinal_cloud_dataset.zip

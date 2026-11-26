@@ -9,51 +9,69 @@ from src.preprocessing import (
 
 
 # --------------------------------------------------
-# 1. Training transformations
+# Training transformations
 # --------------------------------------------------
 
-def get_train_transforms():
+def get_train_transforms(
+    mean=IMAGENET_MEAN,
+    std=IMAGENET_STD,
+    augment=True
+):
 
-    return transforms.Compose([
+    transform_list = [
+        transforms.ToPILImage()
+    ]
 
-        transforms.ToPILImage(),
+    if augment:
 
-        transforms.RandomHorizontalFlip(
-            p=0.5
-        ),
+        transform_list.extend([
 
-        transforms.RandomRotation(
-            degrees=10,
-            interpolation=InterpolationMode.BILINEAR,
-            fill=0
-        ),
+            transforms.RandomHorizontalFlip(
+                p=0.5
+            ),
 
-        transforms.RandomApply(
-            [
-                transforms.ColorJitter(
-                    brightness=0.10,
-                    contrast=0.10,
-                    saturation=0.05,
-                    hue=0
-                )
-            ],
-            p=0.5
-        ),
+            transforms.RandomRotation(
+                degrees=10,
+                interpolation=InterpolationMode.BILINEAR,
+                fill=0
+            ),
+
+            transforms.RandomApply(
+                [
+                    transforms.ColorJitter(
+                        brightness=0.10,
+                        contrast=0.10,
+                        saturation=0.05,
+                        hue=0
+                    )
+                ],
+                p=0.5
+            )
+        ])
+
+    transform_list.extend([
 
         transforms.ToTensor(),
 
         transforms.Normalize(
-            mean=IMAGENET_MEAN,
-            std=IMAGENET_STD
+            mean=mean,
+            std=std
         )
     ])
 
+    return transforms.Compose(
+        transform_list
+    )
+
 
 # --------------------------------------------------
-# 2. Validation and testing transformations
+# Validation and testing transformations
 # --------------------------------------------------
 
-def get_eval_transforms():
+def get_eval_transforms(
+    mean=IMAGENET_MEAN,
+    std=IMAGENET_STD
+):
 
     return transforms.Compose([
 
@@ -62,7 +80,7 @@ def get_eval_transforms():
         transforms.ToTensor(),
 
         transforms.Normalize(
-            mean=IMAGENET_MEAN,
-            std=IMAGENET_STD
+            mean=mean,
+            std=std
         )
     ])
