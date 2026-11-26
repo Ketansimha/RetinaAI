@@ -55,3 +55,14 @@ results/experiments/
 
 # Cloud transfer archives
 retinal_cloud_dataset.zip
+
+retinal_source_code.zip
+
+retinal_kaggle_dataset.tar
+kaggle_upload/
+
+pretrained_weights/
+
+pretrained_weights/
+# Local research backups
+/backups/
