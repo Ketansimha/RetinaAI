@@ -40,3 +40,9 @@ Thumbs.db
 
 # Testing cache
 .pytest_cache/
+# Dataset-derived medical images and metadata
+results/plots/similarity_review/
+results/plots/preprocessing_comparison.png
+results/plots/augmentation_comparison.png
+results/metrics/
+data/splits/

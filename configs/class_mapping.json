@@ -1,0 +1,11 @@
+{
+    "CSCR": 0,
+    "Diabetic Retinopathy": 1,
+    "Disc Edema": 2,
+    "Glaucoma": 3,
+    "Healthy": 4,
+    "Macular Scar": 5,
+    "Myopia": 6,
+    "Retinal Detachment": 7,
+    "Retinitis Pigmentosa": 8
+}
