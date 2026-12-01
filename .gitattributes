@@ -1,0 +1,6 @@
+
+# Preserve the exact bytes of verified research artifacts.
+webapp/data/research_results.json -text
+
+# Preserve binary research visualizations.
+*.png binary
