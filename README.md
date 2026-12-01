@@ -131,45 +131,45 @@ inference and authorized private Hugging Face retrieval.
 
 ---
 
+
 ## System Architecture
 
 ```mermaid
 flowchart TD
-    U[User] --> F[HTML CSS JavaScript Frontend]
-    F --> A[FastAPI Application]
+    U["User"] --> F["HTML, CSS and JavaScript Frontend"]
+    F --> A["FastAPI Application"]
 
-    A --> S[Authentication and Security]
-    S --> DB[(SQLite Database)]
+    A --> S["Authentication and Security"]
+    S --> DB[("SQLite Database")]
 
-    A --> P[Prediction API]
-    A --> E[Explainability API]
-    A --> R[Research Analytics API]
-    A --> PDF[PDF Report API]
-    A --> H[Analysis History API]
+    A --> P["Prediction API"]
+    A --> E["Explainability API"]
+    A --> R["Research Analytics API"]
+    A --> PDF["PDF Report API"]
+    A --> H["Analysis History API"]
 
     H --> DB
-    R --> RD[Aggregate Research Data]
+    R --> RD["Aggregate Research Data"]
 
-    P --> PP[Retinal Image Preprocessing]
+    P --> PP["Retinal Image Preprocessing"]
     E --> PP
     PDF --> PP
 
-    PP --> MS[Shared Model Service]
-    MS --> MR[Hybrid Model Registry]
+    PP --> MS["Shared Model Service"]
+    MS --> MR["Hybrid Model Registry"]
 
-    MR --> L[Local Model Artifacts]
-    MR --> HF[Private Hugging Face Repository]
+    MR --> L["Local Model Artifacts"]
+    MR --> HF["Private Hugging Face Repository"]
 
-    L --> V[SHA-256 Verification]
+    L --> V["SHA-256 Verification"]
     HF --> V
 
-    V --> M[PyTorch Model Inference]
+    V --> M["PyTorch Model Inference"]
 
-    M --> C[Nine-Class Predictions]
-    M --> G[Grad-CAM for Swin Models]
+    M --> C["Nine-Class Predictions"]
+    M --> G["Grad-CAM for Swin Models"]
 ```
 
----
 
 ## Supported Classification Categories
 
