@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Dashboard | RetinaAI</title>
+
+    <link rel="icon" href="/static/images/logo.svg">
+    <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+    <canvas id="network-background"
+            aria-hidden="true"></canvas>
+
+    <header class="navbar">
+
+        <a class="brand" href="/">
+            <img src="/static/images/logo.svg"
+                 alt="RetinaAI logo">
+            Retina<span>AI</span>
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/dashboard">Dashboard</a>
+<a href="/research">Research Analytics</a>
+            <button id="logout-button"
+                    class="btn btn-outline">
+                Logout
+            </button>
+
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <div id="message"
+             class="message"
+             role="status"
+             aria-live="polite"></div>
+
+        <section class="glass-card">
+
+            <div class="eyebrow">
+                RETINAAI RESEARCH WORKSPACE
+            </div>
+
+            <h1 id="welcome-title">
+                Loading workspace...
+            </h1>
+
+            <p id="user-email" class="muted"></p>
+
+            <p class="muted">
+                Explore deep learning models,
+                retinal image classification and
+                explainable AI research.
+            </p>
+
+        </section>
+
+        <section class="stats-grid">
+
+            <article class="glass-card">
+                <div class="stat-value">7</div>
+                <div class="stat-label">Trained Models</div>
+            </article>
+
+            <article class="glass-card">
+                <div class="stat-value">9</div>
+                <div class="stat-label">Categories</div>
+            </article>
+
+            <article class="glass-card">
+                <div class="stat-value">655</div>
+                <div class="stat-label">Internal Test Images</div>
+            </article>
+
+            <article class="glass-card">
+                <div class="stat-value">4,632</div>
+                <div class="stat-label">External Images</div>
+            </article>
+
+        </section>
+
+        <h2>Research Workspace</h2>
+
+
+<section class="feature-grid">
+
+    <article class="glass-card feature-card">
+
+        <h3>Image Analysis</h3>
+
+        <p class="muted">
+            Upload retinal images and explore
+            seven classification models.
+        </p>
+
+        <a href="/analysis" class="btn btn-primary">
+            Launch Image Analysis
+        </a>
+
+    </article>
+
+    <article class="glass-card feature-card">
+
+        <h3>Grad-CAM Explainability</h3>
+
+        <p class="muted">
+            Visualize class-specific activation
+            from Swin Transformer models.
+        </p>
+
+        <a href="/analysis" class="btn btn-primary">
+            Launch Explainability
+        </a>
+
+    </article>
+
+    <article class="glass-card feature-card">
+
+        <h3>Research Analytics</h3>
+
+        <p class="muted">
+            Compare evaluation metrics and
+            cross-dataset generalization.
+        </p>
+
+        <a href="/research" class="btn btn-primary">
+            Explore Research Analytics
+        </a>
+
+    </article>
+
+    <article class="glass-card feature-card">
+
+        <h3>Analysis History</h3>
+
+        <p class="muted">
+            View and manage your previously
+            saved retinal image analyses.
+        </p>
+
+        <a href="/history" class="btn btn-primary">
+            View Analysis History
+        </a>
+
+    </article>
+
+</section>
+
+
+
+        <div class="notice">
+
+            <strong>Research Use Only</strong>
+
+            <p>
+                This application is not clinically
+                validated and must not be used for
+                diagnosis, screening or treatment decisions.
+            </p>
+
+        </div>
+
+    </main>
+
+    <footer>
+        RetinaAI 2.0 &bull; Academic Research Platform
+    </footer>
+
+    <script src="/static/js/network.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+
+</body>
+</html>

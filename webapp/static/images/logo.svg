@@ -1,0 +1,46 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 200 200">
+
+    <defs>
+        <linearGradient id="retina-gradient">
+            <stop offset="0%" stop-color="#67e8f9"/>
+            <stop offset="100%" stop-color="#14b8a6"/>
+        </linearGradient>
+    </defs>
+
+    <circle cx="100" cy="100" r="92"
+            fill="#0b1c2b"
+            stroke="url(#retina-gradient)"
+            stroke-width="3"/>
+
+    <path d="M20 100 Q100 15 180 100
+             Q100 185 20 100 Z"
+          fill="none"
+          stroke="url(#retina-gradient)"
+          stroke-width="5"/>
+
+    <circle cx="100" cy="100" r="35"
+            fill="none"
+            stroke="#22d3ee"
+            stroke-width="4"/>
+
+    <circle cx="100" cy="100" r="15"
+            fill="#22d3ee"/>
+
+    <g stroke="#2dd4bf"
+       stroke-width="2"
+       fill="none">
+        <path d="M100 65 L100 42 L125 30"/>
+        <path d="M135 100 L158 75"/>
+        <path d="M100 135 L100 158 L75 170"/>
+        <path d="M65 100 L42 125"/>
+    </g>
+
+    <g fill="#67e8f9">
+        <circle cx="125" cy="30" r="4"/>
+        <circle cx="158" cy="75" r="4"/>
+        <circle cx="75" cy="170" r="4"/>
+        <circle cx="42" cy="125" r="4"/>
+    </g>
+
+</svg>

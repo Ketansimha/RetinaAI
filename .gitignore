@@ -1,68 +1,146 @@
 
-# Virtual environment
+# ==========================================
+# RetinaAI - Repository Exclusion Rules
+# ==========================================
+
+# 1. Python virtual environments
 .venv/
 venv/
+env/
 
-# Python cache
+# 2. Python generated files
 __pycache__/
 *.pyc
 *.pyo
+*.pyd
+*.egg-info/
+build/
+dist/
 
-# Datasets
-data/raw/
-data/processed/
+# 3. Testing and coverage artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
 
-# Model weights
-models/
-*.pth
-*.pt
-*.ckpt
-*.safetensors
-
-# Jupyter Notebook checkpoints
+# 4. Development tools
+.vscode/
+.idea/
+/.sf/
 .ipynb_checkpoints/
 
-# Environment variables and secrets
+# 5. Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 6. Environment variables and credentials
 .env
 .env.*
 !.env.example
 
-# IDE settings
-.vscode/
+secrets.toml
+credentials.json
+credentials.yaml
+credentials.yml
+token.json
+tokens.json
+kaggle.json
+.netrc
+*.pem
+*.key
+*.pfx
+*.p12
 
-# Temporary files
-*.tmp
-*.log
+# 7. Original and processed datasets
+/data/
 
-# Operating system files
-.DS_Store
-Thumbs.db
-
-# Testing cache
-.pytest_cache/
-# Dataset-derived medical images and metadata
-results/plots/similarity_review/
-results/plots/preprocessing_comparison.png
-results/plots/augmentation_comparison.png
-results/metrics/
-data/splits/
-
-# Training artifacts
-results/experiments/
+# 8. Model weights and checkpoints
+/models/
+/pretrained_weights/
 *.pth
 *.pt
 *.ckpt
+*.safetensors
+*.onnx
+*.h5
+*.pkl
+*.pickle
+*.joblib
 
-# Cloud transfer archives
-retinal_cloud_dataset.zip
+# 9. Cloud training artifacts
+/kaggle_upload/
+/retinal_cloud_dataset.zip
+/retinal_source_code.zip
+/retinal_kaggle_dataset.tar
 
-retinal_source_code.zip
+# 10. Original private training notebooks
+/notebooks/
 
-retinal_kaggle_dataset.tar
-kaggle_upload/
-
-pretrained_weights/
-
-pretrained_weights/
-# Local research backups
+# 11. Local backups and generated archives
 /backups/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
+
+# 12. Hugging Face administration scripts
+/src/audit_hf_staging.py
+/src/backup_phase12.py
+/src/hf_model_audit.py
+/src/prepare_hf_repository.py
+/src/upload_hf_documentation.py
+/src/upload_hf_models.py
+/src/update_hf_documentation.py
+/src/verify_hf_upload.py
+
+# 13. Private application runtime
+/webapp/runtime/
+/webapp/uploads/
+/webapp/downloads/
+/webapp/reports/
+/webapp/data/*
+
+# Approved aggregate research data
+!/webapp/data/research_results.json
+
+# 14. Databases and database sidecar files
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# 15. Generated prediction and verification arrays
+*.npz
+*.npy
+
+# 16. Research outputs - deny by default
+/results/*
+
+# Allow the approved aggregate plots directory
+!/results/plots/
+/results/plots/*
+
+# Aggregate research plot allowlist
+!/results/plots/class_distribution.png
+!/results/plots/cleaned_class_distribution.png
+!/results/plots/cleaning_impact.png
+!/results/plots/final_class_distribution.png
+!/results/plots/split_distribution.png
+!/results/plots/ssim_distribution.png
+
+# 17. Streamlit private configuration
+/.streamlit/*
+!/.streamlit/config.toml
+
+# 18. Temporary files and logs
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp

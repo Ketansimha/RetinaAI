@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Image Analysis | RetinaAI</title>
+
+    <link rel="icon"
+          href="/static/images/logo.svg">
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+</head>
+
+<body>
+
+    <canvas id="network-background"
+            aria-hidden="true"></canvas>
+
+    <header class="navbar">
+        <a class="brand" href="/">
+            <img src="/static/images/logo.svg"
+                 alt="RetinaAI logo">
+            Retina<span>AI</span>
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/analysis">Image Analysis</a>
+
+            <a href="/research">Research Analytics</a>
+<a href="/history">Analysis History</a>
+            <button id="logout-button"
+                    class="btn btn-outline">
+                Logout
+            </button>
+
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+
+            <div class="eyebrow">
+                RETINAAI CLASSIFICATION WORKSPACE
+            </div>
+
+            <h1>Retinal Image Analysis</h1>
+
+            <p class="muted">
+                Upload a retinal fundus image and
+                explore predictions from our seven
+                trained deep learning models.
+            </p>
+
+        </section>
+
+        <div class="notice">
+
+            <strong>Research Use Only</strong>
+
+            <p>
+                This application is not clinically
+                validated. Predictions must not be
+                used for diagnosis, screening or
+                treatment decisions.
+            </p>
+
+        </div>
+
+        <div id="message"
+             class="message"
+             role="status"
+             aria-live="polite"></div>
+
+        <section class="analysis-grid">
+
+            <article class="glass-card">
+
+                <h2>Upload Image</h2>
+
+                <div class="form-group">
+
+                    <label for="model-select">
+                        Select Trained Model
+                    </label>
+
+                    <select id="model-select" disabled>
+                        <option>Loading models...</option>
+                    </select>
+
+                </div>
+
+                <div class="upload-area">
+
+                    <h3>Retinal Fundus Photograph</h3>
+
+                    <p class="muted">
+                        JPEG or PNG &bull; Maximum 20 MiB
+                    </p>
+
+                    <input
+                        id="image-upload"
+                        type="file"
+                        accept="image/jpeg,image/png">
+
+                </div>
+
+                <div id="preview-section"
+                     class="image-preview"
+                     hidden>
+
+                    <img id="image-preview"
+                         alt="Uploaded retinal image">
+
+                    <p id="file-information"
+                       class="image-caption"></p>
+
+                </div>
+
+                <div class="button-row">
+
+                    <button id="analyze-button"
+                            class="btn btn-primary full-width"
+                            disabled>
+                        Analyze Image
+                    </button>
+<div class="report-option">
+
+    <input type="checkbox" id="save-history">
+
+    <label for="save-history">
+        Save this image and analysis to my history
+    </label>
+
+</div>
+
+<p class="muted">
+    Optional storage. Save non-identifiable
+    research images only.
+</p>
+                    <button id="reset-button"
+                            class="btn btn-outline full-width">
+                        Reset Analysis
+                    </button>
+
+                </div>
+
+            </article>
+
+            <article class="glass-card">
+
+                <div class="eyebrow">
+                    MODEL CONFIGURATION
+                </div>
+
+                <h2 id="model-name">
+                    Loading model...
+                </h2>
+
+                <div class="metadata-list">
+
+                    <div class="metadata-row">
+                        <span>Architecture</span>
+                        <strong id="model-architecture">--</strong>
+                    </div>
+
+                    <div class="metadata-row">
+                        <span>Input Resolution</span>
+                        <strong id="model-resolution">--</strong>
+                    </div>
+
+                    <div class="metadata-row">
+                        <span>Classification Categories</span>
+                        <strong id="model-classes">--</strong>
+                    </div>
+
+                    <div class="metadata-row">
+                        <span>Parameters</span>
+                        <strong id="model-parameters">--</strong>
+                    </div>
+
+                    <div class="metadata-row">
+                        <span>Checkpoint Size</span>
+                        <strong id="model-size">--</strong>
+                    </div>
+
+                    <div class="metadata-row">
+                        <span>Selected Epoch</span>
+                        <strong id="model-epoch">--</strong>
+                    </div>
+
+                    <div class="metadata-row">
+                        <span>Inference Device</span>
+                        <strong>CPU</strong>
+                    </div>
+
+                    <div class="metadata-row">
+                        <span>Grad-CAM Support</span>
+                        <strong id="model-gradcam">--</strong>
+                    </div>
+
+                </div>
+
+                <p class="muted">
+                    Original trained Safetensors weights
+                    are loaded on demand and verified
+                    using SHA-256 fingerprints.
+                </p>
+
+            </article>
+
+        </section>
+
+        <section id="loading-panel"
+                 class="glass-card loading-panel"
+                 role="status"
+                 hidden>
+
+            <div class="spinner"></div>
+
+            <h3>Analyzing retinal image...</h3>
+
+            <p class="muted">
+                Model loading and CPU inference
+                are in progress.
+            </p>
+
+        </section>
+
+        <section id="prediction-section"
+                 class="prediction-section"
+                 hidden>
+
+            <div class="eyebrow">
+                MODEL OUTPUT
+            </div>
+
+            <h2>Classification Results</h2>
+
+            <div class="prediction-stats">
+
+                <article class="glass-card prediction-card">
+
+                    <div class="stat-label">
+                        Predicted Category
+                    </div>
+
+                    <div id="predicted-class"
+                         class="prediction-value"></div>
+
+                </article>
+
+                <article class="glass-card">
+
+                    <div class="stat-label">
+                        Top Model Probability
+                    </div>
+
+                    <div id="top-probability"
+                         class="prediction-value"></div>
+
+                </article>
+
+                <article class="glass-card">
+
+                    <div class="stat-label">
+                        Inference Latency
+                    </div>
+
+                    <div id="inference-latency"
+                         class="prediction-value"></div>
+
+                </article>
+
+            </div>
+
+            <p class="muted">
+                Model probabilities are not calibrated
+                clinical confidence scores or disease
+                risk estimates.
+            </p>
+
+            <div class="probability-grid">
+
+                <article class="glass-card">
+
+                    <h3>Preprocessed Image</h3>
+
+                    <img id="processed-image"
+                         class="result-image"
+                         alt="Preprocessed model input">
+
+                    <p id="processed-caption"
+                       class="image-caption"></p>
+
+                </article>
+
+                <article class="glass-card">
+
+                    <h3>Probability Distribution</h3>
+
+                    <div id="probability-chart"></div>
+
+                </article>
+
+            </div>
+
+            <details class="glass-card performance-details">
+
+                <summary>
+                    Inference Performance Details
+                </summary>
+
+                <div class="metadata-list">
+
+                    <div class="metadata-row">
+                        <span>Preprocessing Time</span>
+                        <strong id="preprocessing-time"></strong>
+                    </div>
+
+                    <div class="metadata-row">
+                        <span>Model Loading Time</span>
+                        <strong id="loading-time"></strong>
+                    </div>
+
+                    <div class="metadata-row">
+                        <span>Inference Time</span>
+                        <strong id="forward-time"></strong>
+                    </div>
+
+                    <div class="metadata-row">
+                        <span>Total Engine Time</span>
+                        <strong id="total-time"></strong>
+                    </div>
+
+                </div>
+
+            </details>
+
+<article id="gradcam-placeholder"
+         class="glass-card prediction-section"
+         hidden>
+
+    <div class="eyebrow">
+        EXPLAINABLE ARTIFICIAL INTELLIGENCE
+    </div>
+
+    <h2>Grad-CAM Explainability</h2>
+
+    <p class="muted">
+        Explore the spatial activation patterns
+        associated with a selected model output.
+    </p>
+
+    <div class="gradcam-controls">
+
+        <div class="form-group">
+
+            <label for="gradcam-target">
+                Explanation Target
+            </label>
+
+            <select id="gradcam-target">
+
+                <option value="">
+                    Predicted Category
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="opacity-control">
+
+            <label for="gradcam-opacity">
+                Overlay Opacity:
+
+                <span id="opacity-value"
+                      class="opacity-value">
+                    40%
+                </span>
+
+            </label>
+
+            <input
+                id="gradcam-opacity"
+                type="range"
+                min="0"
+                max="100"
+                step="5"
+                value="40">
+
+        </div>
+
+    </div>
+
+    <button id="generate-gradcam"
+            class="btn btn-primary full-width">
+        Generate Grad-CAM
+    </button>
+
+    <div id="gradcam-message"
+         class="message"
+         role="status"
+         aria-live="polite"></div>
+
+    <div id="gradcam-loading"
+         class="loading-panel"
+         role="status"
+         hidden>
+
+        <div class="spinner"></div>
+
+        <h3>Generating explanation...</h3>
+
+        <p class="muted">
+            Computing class-specific gradients
+            and spatial activation maps.
+        </p>
+
+    </div>
+
+    <section id="gradcam-results" hidden>
+
+        <div class="prediction-stats">
+
+            <div class="glass-card">
+
+                <div class="stat-label">
+                    Explanation Target
+                </div>
+
+                <div id="cam-target-class"
+                     class="prediction-value"></div>
+
+            </div>
+
+            <div class="glass-card">
+
+                <div class="stat-label">
+                    Target Model Probability
+                </div>
+
+                <div id="cam-target-probability"
+                     class="prediction-value"></div>
+
+            </div>
+
+            <div class="glass-card">
+
+                <div class="stat-label">
+                    Grad-CAM Latency
+                </div>
+
+                <div id="cam-latency"
+                     class="prediction-value"></div>
+
+            </div>
+
+        </div>
+
+        <div class="gradcam-gallery">
+
+            <div class="gradcam-image-card">
+
+                <h3>Preprocessed Image</h3>
+
+                <img id="cam-original"
+                     alt="Preprocessed retinal image">
+
+                <a id="download-original"
+                   class="btn btn-outline"
+                   download="retinaai_preprocessed.png">
+                    Download PNG
+                </a>
+
+            </div>
+
+            <div class="gradcam-image-card">
+
+                <h3>Activation Heatmap</h3>
+
+                <img id="cam-heatmap"
+                     alt="Grad-CAM activation heatmap">
+
+                <a id="download-heatmap"
+                   class="btn btn-outline"
+                   download="retinaai_heatmap.png">
+                    Download PNG
+                </a>
+
+            </div>
+
+            <div class="gradcam-image-card">
+
+                <h3>Grad-CAM Overlay</h3>
+
+                <img id="cam-overlay"
+                     alt="Grad-CAM retinal overlay">
+
+                <a id="download-overlay"
+                   class="btn btn-outline"
+                   download="retinaai_overlay.png">
+                    Download PNG
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="heatmap-legend">
+
+            <div class="heatmap-color-scale"></div>
+
+            <div class="heatmap-labels">
+
+                <span>Lower Activation</span>
+
+                <span>Higher Activation</span>
+
+            </div>
+
+        </div>
+
+        <div id="degenerate-warning"
+             class="gradcam-warning"
+             hidden>
+
+            The generated activation map is
+            degenerate and may not provide a
+            meaningful spatial explanation.
+
+        </div>
+
+        <details class="glass-card performance-details">
+
+            <summary>
+                Explanation Technical Details
+            </summary>
+
+            <div class="metadata-list">
+
+                <div class="metadata-row">
+                    <span>Model</span>
+                    <strong id="cam-model"></strong>
+                </div>
+
+                <div class="metadata-row">
+                    <span>Predicted Category</span>
+                    <strong id="cam-prediction"></strong>
+                </div>
+
+                <div class="metadata-row">
+                    <span>Target Layer</span>
+                    <strong id="cam-layer"></strong>
+                </div>
+
+                <div class="metadata-row">
+                    <span>Native Activation Resolution</span>
+                    <strong id="cam-native-shape"></strong>
+                </div>
+
+                <div class="metadata-row">
+                    <span>Resized Heatmap</span>
+                    <strong id="cam-heatmap-shape"></strong>
+                </div>
+
+                <div class="metadata-row">
+                    <span>Overlay Opacity</span>
+                    <strong id="cam-alpha"></strong>
+                </div>
+
+                <div class="metadata-row">
+                    <span>Total Processing Time</span>
+                    <strong id="cam-total-time"></strong>
+                </div>
+
+                <div class="metadata-row">
+                    <span>Inference Device</span>
+                    <strong>CPU</strong>
+                </div>
+
+            </div>
+
+        </details>
+
+        <div class="notice">
+
+            <strong>Explanation Limitations</strong>
+
+            <p>
+                Grad-CAM highlights regions associated
+                with model outputs. It does not identify
+                clinically confirmed lesions or establish
+                the cause of a disease.
+            </p>
+
+            <p>
+                The native 7 × 7 activation map is
+                resized for visualization. Clinical
+                localization accuracy has not been
+                validated.
+            </p>
+
+        </div>
+
+    </section>
+
+</article>
+
+<article id="report-section" class="glass-card report-section">
+    <div class="eyebrow">RETINAAI RESEARCH DOCUMENTATION</div>
+    <h2>Download Research Report</h2>
+    <p class="muted">Generate a PDF containing server-verified classification results, model information and historical research evaluation.</p>
+    <div class="metadata-list">
+        <div class="metadata-row"><span>Selected Model</span><strong id="report-model">--</strong></div>
+        <div class="metadata-row"><span>Predicted Category</span><strong id="report-prediction">--</strong></div>
+        <div class="metadata-row"><span>Report Format</span><strong>PDF Document</strong></div>
+    </div>
+    <h3>Report Contents</h3>
+    <div class="report-checklist">
+        <div class="report-checklist-item"><span class="report-checkmark">&#10003;</span> Image and model information</div>
+        <div class="report-checklist-item"><span class="report-checkmark">&#10003;</span> Nine-class probability distribution</div>
+        <div class="report-checklist-item"><span class="report-checkmark">&#10003;</span> Original and preprocessed images</div>
+        <div class="report-checklist-item"><span class="report-checkmark">&#10003;</span> Computational performance</div>
+        <div class="report-checklist-item"><span class="report-checkmark">&#10003;</span> Historical research metrics</div>
+        <div class="report-checklist-item"><span class="report-checkmark">&#10003;</span> SHA-256 image fingerprint</div>
+        <div class="report-checklist-item"><span class="report-checkmark">&#10003;</span> Unique report ID and timestamp</div>
+        <div class="report-checklist-item"><span class="report-checkmark">&#10003;</span> Research limitations</div>
+    </div>
+    <div id="report-gradcam-option" class="report-option" hidden>
+        <input type="checkbox" id="report-include-gradcam">
+        <label for="report-include-gradcam">Include Grad-CAM explanation</label>
+    </div>
+    <div id="report-summary" class="report-summary"></div>
+    <button id="download-report" class="btn btn-primary report-download-button" disabled>Generate &amp; Download PDF</button>
+    <div id="report-message" class="message" role="status" aria-live="polite"></div>
+    <div id="report-loading" class="loading-panel" role="status" hidden>
+        <div class="spinner"></div>
+        <h3>Generating research report...</h3>
+        <p class="muted">Verifying model results and preparing the downloadable PDF document.</p>
+    </div>
+    <div class="notice"><strong>Research Use Only</strong><p>This PDF is an experimental research report and must not be interpreted as a clinical diagnosis.</p></div>
+</article>
+
+        </section>
+
+    </main>
+
+    <footer>
+        RetinaAI 2.0 &bull; Academic Research Platform
+    </footer>
+
+    <script src="/static/js/network.js"></script>
+
+    <script src="/static/js/analysis.js"></script>
+
+    <script src="/static/js/gradcam.js"></script>
+
+    <script src="/static/js/reports.js"></script>
+
+</body>
+</html>

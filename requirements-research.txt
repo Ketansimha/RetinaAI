@@ -1,0 +1,23 @@
+
+# ==================================================
+# RetinaAI - Research and Training Dependencies
+# Includes the core application requirements.
+# ==================================================
+
+-r requirements.txt
+
+# Data augmentation
+albumentations==2.0.8
+albucore==0.0.24
+
+# Dataset cleaning and duplicate detection
+ImageHash==4.3.2
+scikit-image==0.26.0
+ImageIO==2.38.2
+PyWavelets==1.10.0
+
+# Research visualization
+seaborn==0.13.2
+
+# Additional numerical utilities
+joblib==1.6.0

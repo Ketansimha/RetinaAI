@@ -1,0 +1,165 @@
+{
+    "project": "RetinaAI",
+    "repository": "Ketansimha/RetinaAI-Models",
+    "num_models": 7,
+    "num_classes": 9,
+    "weight_format": "safetensors",
+    "research_use_only": true,
+    "clinical_validation": false,
+    "models": [
+        {
+            "experiment": "EXP01_custom_cnn_baseline",
+            "architecture": "custom_cnn",
+            "best_epoch": 24,
+            "num_classes": 9,
+            "image_size": 224,
+            "parameter_count": 422953,
+            "files": {
+                "model.safetensors": {
+                    "sha256": "2b9ddee44765d2af8fb1c33ee81042a2f0890ea1e456641212b39136d63edc65",
+                    "size_bytes": 1698148
+                },
+                "model_config.json": {
+                    "sha256": "23dec3ea486fd7d7248f0a89044d9b029c80e795816ed7d92c83c58437c92d02",
+                    "size_bytes": 1255
+                },
+                "export_verification.json": {
+                    "sha256": "5fc4efc4e5c51dcdc1bc0bc30963fad4b2f0cc6691a8215a1739529ab268a524",
+                    "size_bytes": 704
+                }
+            }
+        },
+        {
+            "experiment": "EXP02_mobilenetv2_baseline",
+            "architecture": "mobilenetv2",
+            "best_epoch": 17,
+            "num_classes": 9,
+            "image_size": 224,
+            "parameter_count": 2235401,
+            "files": {
+                "model.safetensors": {
+                    "sha256": "4b25f56cc321fea320ae7a1360bac7d09b39b42c546680c9641e1f367af8a4ab",
+                    "size_bytes": 9106340
+                },
+                "model_config.json": {
+                    "sha256": "a4d6f3f7ee2ead23eefe036ac25bcbdd5138157a29fc04ff7bad956076e40a1d",
+                    "size_bytes": 1260
+                },
+                "export_verification.json": {
+                    "sha256": "ff06d44b562d24c36d6ddca3195bd1ef573222d7c54eedf69e238989dd447f17",
+                    "size_bytes": 705
+                }
+            }
+        },
+        {
+            "experiment": "EXP03_inceptionv3_baseline",
+            "architecture": "inceptionv3",
+            "best_epoch": 13,
+            "num_classes": 9,
+            "image_size": 299,
+            "parameter_count": 21804009,
+            "files": {
+                "model.safetensors": {
+                    "sha256": "b7ea9db87c0da874038426a0d7063fe13e6ddc5d3bf093109ee35030da8b9856",
+                    "size_bytes": 87411684
+                },
+                "model_config.json": {
+                    "sha256": "f16c740c99a4fe508c39ce2bf10b058ac2a94101bbb421b36f177ecbbcca3ec4",
+                    "size_bytes": 1251
+                },
+                "export_verification.json": {
+                    "sha256": "e319814c003db5c7f2812f021669b808cb7c40104d04f2690fd600932b21e0ce",
+                    "size_bytes": 705
+                }
+            }
+        },
+        {
+            "experiment": "EXP04_resnet50_baseline",
+            "architecture": "resnet50",
+            "best_epoch": 22,
+            "num_classes": 9,
+            "image_size": 224,
+            "parameter_count": 23526473,
+            "files": {
+                "model.safetensors": {
+                    "sha256": "14a1ce272a4579b3dad6067b8fd7c815050b90f81f1a8724d5e8b14a1d3f6c1c",
+                    "size_bytes": 94347428
+                },
+                "model_config.json": {
+                    "sha256": "395f3f34f45a56b76a2e513d9466dfe571e6bb52b9c8aca9fe9a6297a0bb14e2",
+                    "size_bytes": 1254
+                },
+                "export_verification.json": {
+                    "sha256": "5491cfb90966b2782ff15882865cc5295ba0cf8b223b80606b23af9e9fba6d3b",
+                    "size_bytes": 701
+                }
+            }
+        },
+        {
+            "experiment": "EXP05_vit_baseline",
+            "architecture": "vit",
+            "best_epoch": 24,
+            "num_classes": 9,
+            "image_size": 224,
+            "parameter_count": 85805577,
+            "files": {
+                "model.safetensors": {
+                    "sha256": "954e03be3cf108a05d582ee646c16945d0179d141af645f86ab17a5a1f9577fe",
+                    "size_bytes": 343236476
+                },
+                "model_config.json": {
+                    "sha256": "b864cf7569b8f268b635c81887051bbf71617ba13969be7c6210cec4ed3a1c4e",
+                    "size_bytes": 1244
+                },
+                "export_verification.json": {
+                    "sha256": "26fe4b581082bdcfd3fe668b1b41d54122053419de5447a1036ef4f968352553",
+                    "size_bytes": 707
+                }
+            }
+        },
+        {
+            "experiment": "EXP06_swin_tiny_baseline",
+            "architecture": "swin_tiny",
+            "best_epoch": 14,
+            "num_classes": 9,
+            "image_size": 224,
+            "parameter_count": 27526275,
+            "files": {
+                "model.safetensors": {
+                    "sha256": "999aa7b70a268c6f04c1e14cc6762f13e56e6de4b9effd7b39d41cebe1dda4a1",
+                    "size_bytes": 110122516
+                },
+                "model_config.json": {
+                    "sha256": "839d195bac10becacda175315168d68aad724ccb7873ddf1e0bf7da8a4efe975",
+                    "size_bytes": 1262
+                },
+                "export_verification.json": {
+                    "sha256": "17b23ae8194f401d852640c2cc1bc011e7f8ea3051ab1eaed54376f15713756e",
+                    "size_bytes": 705
+                }
+            }
+        },
+        {
+            "experiment": "EXP07_swin_tiny_improved",
+            "architecture": "swin_tiny",
+            "best_epoch": 18,
+            "num_classes": 9,
+            "image_size": 224,
+            "parameter_count": 27526275,
+            "files": {
+                "model.safetensors": {
+                    "sha256": "cb72e75610ef949d2c7512355dabace03dbadf0dbf54d11134ae0e1e8d64d79d",
+                    "size_bytes": 110122516
+                },
+                "model_config.json": {
+                    "sha256": "09fb56e1f54f0a9de2678143ecd0379a615fe4290cde8967f942a8505b273ea0",
+                    "size_bytes": 1262
+                },
+                "export_verification.json": {
+                    "sha256": "b73c88ac6c7e76917beca09218de18c17d31899ae30e2a6020216454657e863c",
+                    "size_bytes": 708
+                }
+            }
+        }
+    ]
+}

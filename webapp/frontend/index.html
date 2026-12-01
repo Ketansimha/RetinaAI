@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>RetinaAI | Explainable Retinal Intelligence</title>
+
+    <link rel="icon"
+          href="/static/images/logo.svg">
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+</head>
+
+<body>
+
+    <canvas id="network-background"
+            aria-hidden="true"></canvas>
+
+    <header class="navbar">
+
+        <a class="brand" href="/">
+            <img src="/static/images/logo.svg"
+                 alt="RetinaAI logo">
+            Retina<span>AI</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="#features">Features</a>
+            <a href="#research">Research</a>
+            <a href="/login">Sign In</a>
+            <a href="/register"
+               class="btn btn-outline">
+                Get Started
+            </a>
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div>
+
+                <div class="eyebrow">
+                    Artificial Intelligence Research Platform
+                </div>
+
+                <h1>
+                    Explainable
+                    <span class="gradient-text">
+                        Retinal Disease Classification
+                    </span>
+                </h1>
+
+                <p class="hero-description">
+                    Explore retinal image classification
+                    through seven deep learning models,
+                    Swin Transformers, Grad-CAM
+                    explainability and comprehensive
+                    cross-dataset research evaluation.
+                </p>
+
+                <div class="button-row">
+
+                    <a href="/login"
+                       class="btn btn-primary">
+                        Launch RetinaAI
+                    </a>
+
+                    <a href="#research"
+                       class="btn btn-outline">
+                        Explore Research
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="glass-card hero-visual">
+
+                <div class="retina-orbit">
+
+                    <img src="/static/images/logo.svg"
+                         alt="RetinaAI eye and AI symbol">
+
+                </div>
+
+                <div class="eyebrow">
+                    Swin Transformer &bull; Grad-CAM
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="stats-grid">
+
+            <article class="glass-card">
+                <div class="stat-value">7</div>
+                <div class="stat-label">
+                    Trained Models
+                </div>
+            </article>
+
+            <article class="glass-card">
+                <div class="stat-value">9</div>
+                <div class="stat-label">
+                    Classification Categories
+                </div>
+            </article>
+
+            <article class="glass-card">
+                <div class="stat-value">655</div>
+                <div class="stat-label">
+                    Internal Test Images
+                </div>
+            </article>
+
+            <article class="glass-card">
+                <div class="stat-value">4,632</div>
+                <div class="stat-label">
+                    External Evaluation Images
+                </div>
+            </article>
+
+        </section>
+
+        <section id="features">
+
+            <div class="eyebrow">
+                Platform capabilities
+            </div>
+
+            <h2>Intelligence with Transparency</h2>
+
+            <div class="feature-grid">
+
+                <article class="glass-card feature-card">
+
+                    <h3>Multi-Model Classification</h3>
+
+                    <p class="muted">
+                        Explore predictions from seven
+                        convolutional and transformer
+                        architectures.
+                    </p>
+
+                </article>
+
+                <article class="glass-card feature-card">
+
+                    <h3>Explainable AI</h3>
+
+                    <p class="muted">
+                        Investigate class-specific model
+                        activation using Grad-CAM with
+                        our Swin Transformer models.
+                    </p>
+
+                </article>
+
+                <article class="glass-card feature-card">
+
+                    <h3>Research Analytics</h3>
+
+                    <p class="muted">
+                        Compare internal performance,
+                        external generalization and
+                        statistical evaluation results.
+                    </p>
+
+                </article>
+
+                <article class="glass-card feature-card">
+
+                    <h3>Probability Distribution</h3>
+
+                    <p class="muted">
+                        Examine model probabilities
+                        across all nine classification
+                        categories.
+                    </p>
+
+                </article>
+
+                <article class="glass-card feature-card">
+
+                    <h3>Research Reports</h3>
+
+                    <p class="muted">
+                        Export classification results
+                        and available visual explanations
+                        for research documentation.
+                    </p>
+
+                </article>
+
+                <article class="glass-card feature-card">
+
+                    <h3>Secure User Sessions</h3>
+
+                    <p class="muted">
+                        Account authentication using
+                        server-side sessions and
+                        Argon2id password hashing.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section id="research">
+
+            <div class="eyebrow">
+                Experimental evaluation
+            </div>
+
+            <h2>Research Performance</h2>
+
+            <p class="muted">
+                Regularized Swin Transformer results.
+            </p>
+
+            <div class="stats-grid">
+
+                <article class="glass-card">
+
+                    <div class="stat-value">86.11%</div>
+
+                    <div class="stat-label">
+                        Internal Accuracy
+                    </div>
+
+                </article>
+
+                <article class="glass-card">
+
+                    <div class="stat-value">85.88%</div>
+
+                    <div class="stat-label">
+                        Internal Macro F1
+                    </div>
+
+                </article>
+
+                <article class="glass-card">
+
+                    <div class="stat-value">23.19%</div>
+
+                    <div class="stat-label">
+                        External Accuracy
+                    </div>
+
+                </article>
+
+                <article class="glass-card">
+
+                    <div class="stat-value">24.35%</div>
+
+                    <div class="stat-label">
+                        External Macro F1
+                    </div>
+
+                </article>
+
+            </div>
+
+            <p class="muted">
+                Internal evaluation: 655 images across
+                nine categories. Primary external
+                evaluation: 4,615 images across four
+                reference categories, retaining all
+                nine model output categories.
+            </p>
+
+            <div class="notice">
+
+                <strong>Research Use Only</strong>
+
+                <p>
+                    RetinaAI is an experimental research
+                    application. It is not clinically
+                    validated and must not be used for
+                    medical diagnosis, screening or
+                    treatment decisions.
+                    Strong cross-dataset generalization
+                    has not been established.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        RetinaAI 2.0 &bull;
+        Explainable Multi-Class Retinal Disease
+        Classification &bull; Academic Research
+
+    </footer>
+
+    <script src="/static/js/network.js"></script>
+
+</body>
+</html>

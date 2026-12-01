@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Research Analytics | RetinaAI</title>
+
+    <link rel="icon"
+          href="/static/images/logo.svg">
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+
+</head>
+
+<body>
+
+    <canvas id="network-background"
+            aria-hidden="true"></canvas>
+
+    <header class="navbar">
+
+        <a class="brand" href="/">
+            <img src="/static/images/logo.svg"
+                 alt="RetinaAI logo">
+            Retina<span>AI</span>
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/analysis">Image Analysis</a>
+
+            <a href="/research">Research Analytics</a>
+
+            <button id="logout-button"
+                    class="btn btn-outline">
+                Logout
+            </button>
+
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+
+            <div class="eyebrow">
+                RETINAAI RESEARCH INTELLIGENCE
+            </div>
+
+            <h1>Research Analytics Dashboard</h1>
+
+            <p class="muted">
+                Explainable multi-class retinal disease
+                classification using Swin Transformer.
+                Explore original experimental results,
+                model comparisons and cross-dataset evaluation.
+            </p>
+
+        </section>
+
+        <div id="research-message"
+             class="message"
+             role="status"
+             aria-live="polite"></div>
+
+        <section id="research-loading"
+                 class="glass-card loading-panel">
+
+            <div class="spinner"></div>
+
+            <h3>Loading research results...</h3>
+
+        </section>
+
+        <div id="research-content" hidden>
+
+            <section id="overview">
+
+                <div id="overview-stats"
+                     class="stats-grid"></div>
+
+                <div class="notice">
+
+                    <strong>Research Use Only</strong>
+
+                    <p>
+                        These results describe experimental
+                        model performance. Clinical diagnostic
+                        accuracy has not been established.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <nav class="research-navigation">
+
+                <a href="#comparison">Model Comparison</a>
+
+                <a href="#training">Training Analysis</a>
+
+                <a href="#confusion">Confusion Matrix</a>
+
+                <a href="#roc">ROC Analysis</a>
+
+                <a href="#generalization">Generalization</a>
+
+                <a href="#classwise">Class-wise Results</a>
+
+                <a href="#statistics">Statistics</a>
+
+                <a href="#explainability">Explainability</a>
+
+                <a href="#benchmark">CPU Benchmarks</a>
+
+                <a href="#limitations">Limitations</a>
+
+            </nav>
+
+            <!-- MODEL COMPARISON -->
+
+            <section id="comparison"
+                     class="glass-card research-section">
+
+                <div class="eyebrow">
+                    COMPARATIVE EVALUATION
+                </div>
+
+                <h2>Model Performance Comparison</h2>
+
+                <div class="research-controls">
+
+                    <div class="form-group">
+
+                        <label for="comparison-cohort">
+                            Evaluation Cohort
+                        </label>
+
+                        <select id="comparison-cohort">
+
+                            <option value="internal">
+                                Full Internal Test
+                            </option>
+
+                            <option value="matched_internal">
+                                Matched Internal Test
+                            </option>
+
+                            <option value="external">
+                                Primary External Test
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="comparison-metric">
+                            Performance Metric
+                        </label>
+
+                        <select id="comparison-metric">
+
+                            <option value="accuracy">
+                                Accuracy
+                            </option>
+
+                            <option value="macro_f1">
+                                Macro F1
+                            </option>
+
+                            <option value="macro_precision">
+                                Macro Precision
+                            </option>
+
+                            <option value="macro_recall">
+                                Macro Recall
+                            </option>
+
+                            <option value="macro_roc_auc">
+                                Macro ROC-AUC
+                            </option>
+
+                            <option value="weighted_f1">
+                                Weighted F1
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <p id="comparison-description"
+                   class="muted"></p>
+
+                <div id="comparison-chart"
+                     class="research-chart"></div>
+
+                <div id="comparison-finding"
+                     class="research-finding"></div>
+
+                <div id="comparison-table"
+                     class="research-table-wrapper"></div>
+
+            </section>
+
+            <!-- TRAINING ANALYSIS -->
+
+            <section id="training"
+                     class="research-section">
+
+                <h2>Training Analysis</h2>
+
+                <div class="glass-card">
+
+                    <div class="form-group">
+
+                        <label for="training-model">
+                            Select Experiment
+                        </label>
+
+                        <select id="training-model"></select>
+
+                    </div>
+
+                    <p id="training-summary"
+                       class="muted"></p>
+
+                    <div class="research-grid">
+
+                        <div>
+
+                            <h3>Accuracy History</h3>
+
+                            <div id="accuracy-chart"
+                                 class="research-chart"></div>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Loss History</h3>
+
+                            <div id="loss-chart"
+                                 class="research-chart"></div>
+
+                        </div>
+
+                    </div>
+
+                    <details class="performance-details">
+
+                        <summary>
+                            Original Epoch Records
+                        </summary>
+
+                        <div id="training-table"
+                             class="research-table-wrapper"></div>
+
+                    </details>
+
+                </div>
+
+            </section>
+
+            <!-- CONFUSION MATRICES -->
+
+            <section id="confusion"
+                     class="glass-card research-section">
+
+                <h2>Confusion Matrix Analysis</h2>
+
+                <div class="research-controls">
+
+                    <div class="form-group">
+
+                        <label for="matrix-model">
+                            Select Model
+                        </label>
+
+                        <select id="matrix-model"></select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="matrix-cohort">
+                            Evaluation Cohort
+                        </label>
+
+                        <select id="matrix-cohort">
+
+                            <option value="internal">
+                                Internal (9 × 9)
+                            </option>
+
+                            <option value="external">
+                                External (4 × 9)
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="matrix-mode">
+                            Display Mode
+                        </label>
+
+                        <select id="matrix-mode">
+
+                            <option value="count">
+                                Image Counts
+                            </option>
+
+                            <option value="normalized">
+                                Row-normalized Percentages
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <p id="matrix-summary"
+                   class="muted"></p>
+
+                <div class="matrix-axis-label">
+                    Columns: Model-predicted categories
+                </div>
+
+                <div id="matrix-container"
+                     class="research-table-wrapper"></div>
+
+                <div class="matrix-axis-label">
+                    Rows: Reference categories
+                </div>
+
+            </section>
+
+            <!-- ROC ANALYSIS -->
+
+            <section id="roc"
+                     class="glass-card research-section">
+
+                <h2>Internal ROC Curve Analysis</h2>
+
+                <div class="research-controls">
+
+                    <div class="form-group">
+
+                        <label for="roc-model">
+                            Select Model
+                        </label>
+
+                        <select id="roc-model"></select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="roc-class">
+                            Select Category
+                        </label>
+
+                        <select id="roc-class">
+
+                            <option value="all">
+                                All Nine Categories
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <p class="muted">
+                    One-versus-rest ROC curves calculated
+                    from saved internal test probabilities.
+                </p>
+
+                <div id="roc-chart"
+                     class="research-chart"></div>
+
+            </section>
+
+            <!-- GENERALIZATION -->
+
+            <section id="generalization"
+                     class="glass-card research-section">
+
+                <div class="eyebrow">
+                    CROSS-DATASET EVALUATION
+                </div>
+
+                <h2>External Generalization</h2>
+
+                <p class="muted">
+                    Matched internal and external evaluation
+                    using four reference categories while
+                    retaining all nine model outputs.
+                </p>
+
+                <div class="form-group">
+
+                    <label for="generalization-metric">
+                        Comparison Metric
+                    </label>
+
+                    <select id="generalization-metric">
+
+                        <option value="accuracy">
+                            Accuracy
+                        </option>
+
+                        <option value="macro_f1">
+                            Macro F1
+                        </option>
+
+                        <option value="macro_recall">
+                            Macro Recall
+                        </option>
+
+                        <option value="macro_roc_auc">
+                            Macro ROC-AUC
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div id="generalization-chart"
+                     class="research-chart"></div>
+
+                <div id="generalization-finding"
+                     class="research-finding"></div>
+
+                <div id="generalization-table"
+                     class="research-table-wrapper"></div>
+
+            </section>
+
+            <!-- CLASSWISE EVALUATION -->
+
+            <section id="classwise"
+                     class="glass-card research-section">
+
+                <h2>Class-wise Evaluation</h2>
+
+                <div class="research-controls">
+
+                    <div class="form-group">
+
+                        <label for="classwise-model">
+                            Select Model
+                        </label>
+
+                        <select id="classwise-model"></select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="classwise-cohort">
+                            Evaluation Cohort
+                        </label>
+
+                        <select id="classwise-cohort"></select>
+
+                    </div>
+
+                </div>
+
+                <div id="classwise-table"
+                     class="research-table-wrapper"></div>
+
+            </section>
+
+            <!-- STATISTICS -->
+
+            <section id="statistics"
+                     class="glass-card research-section">
+
+                <h2>Statistical Analysis</h2>
+
+                <p class="muted">
+                    External patient-group bootstrap
+                    evaluation using 5,000 repetitions
+                    and 95% confidence intervals.
+                </p>
+
+                <div class="form-group">
+
+                    <label for="statistics-metric">
+                        Bootstrap Metric
+                    </label>
+
+                    <select id="statistics-metric"></select>
+
+                </div>
+
+                <div id="confidence-chart"
+                     class="research-chart"></div>
+
+                <div id="confidence-table"
+                     class="research-table-wrapper"></div>
+
+                <h3>Paired Swin Comparison</h3>
+
+                <div id="paired-table"
+                     class="research-table-wrapper"></div>
+
+                <div class="notice">
+
+                    Confidence intervals containing zero
+                    do not establish a non-zero difference
+                    at the stated confidence level.
+                    Comparisons are not proof of clinical
+                    superiority.
+
+                </div>
+
+            </section>
+
+            <!-- EXPLAINABILITY EVALUATION -->
+
+            <section id="explainability"
+                     class="research-section">
+
+                <h2>Grad-CAM Research Evaluation</h2>
+
+                <div class="research-grid">
+
+                    <article class="glass-card">
+
+                        <h3>Background Activation</h3>
+
+                        <p class="muted">
+                            Activation outside the
+                            estimated retinal region.
+                        </p>
+
+                        <div id="background-table"
+                             class="research-table-wrapper"></div>
+
+                    </article>
+
+                    <article class="glass-card">
+
+                        <h3>Deletion Faithfulness</h3>
+
+                        <p class="muted">
+                            Integrated target probability
+                            drop under patch deletion.
+                        </p>
+
+                        <div id="faithfulness-table"
+                             class="research-table-wrapper"></div>
+
+                    </article>
+
+                </div>
+
+                <div class="notice">
+
+                    Lower background activation alone
+                    does not establish better explanations.
+                    Deletion evaluation and clinical
+                    localization are distinct concepts.
+
+                </div>
+
+            </section>
+
+            <!-- CPU BENCHMARK -->
+
+            <section id="benchmark"
+                     class="glass-card research-section">
+
+                <h2>CPU Inference Benchmark</h2>
+
+                <p class="muted">
+                    Recorded technical verification
+                    using 27 images per model.
+                </p>
+
+                <div id="benchmark-finding"
+                     class="research-finding"></div>
+
+                <div id="benchmark-chart"
+                     class="research-chart"></div>
+
+                <div id="benchmark-table"
+                     class="research-table-wrapper"></div>
+
+            </section>
+
+            <!-- LIMITATIONS -->
+
+            <section id="limitations"
+                     class="glass-card research-section">
+
+                <h2>Research Limitations</h2>
+
+                <ul id="limitations-list"
+                    class="research-limitations"></ul>
+
+                <p id="research-provenance"
+                   class="muted"></p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        RetinaAI 2.0 &bull; Academic Research Platform
+    </footer>
+
+    <script src="/static/js/network.js"></script>
+
+    <script src="/static/js/research.js"></script>
+
+</body>
+
+</html>

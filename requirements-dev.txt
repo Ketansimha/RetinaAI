@@ -1,0 +1,12 @@
+
+# ==================================================
+# RetinaAI - Development and Testing Dependencies
+# ==================================================
+
+-r requirements-research.txt
+
+# API integration testing
+httpx==0.29.0
+
+# Dependency vulnerability scanning
+pip-audit==2.10.1

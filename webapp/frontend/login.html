@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Sign In | RetinaAI</title>
+
+    <link rel="icon" href="/static/images/logo.svg">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <canvas id="network-background"
+            aria-hidden="true"></canvas>
+
+    <header class="navbar">
+
+        <a class="brand" href="/">
+            <img src="/static/images/logo.svg"
+                 alt="RetinaAI logo">
+            Retina<span>AI</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/register">Create Account</a>
+        </nav>
+
+    </header>
+
+    <main class="auth-layout">
+
+        <section class="glass-card auth-card">
+
+            <div class="eyebrow">
+                RETINAAI RESEARCH PLATFORM
+            </div>
+
+            <h1>Welcome Back</h1>
+
+            <p class="muted">
+                Sign in to access the RetinaAI
+                research workspace.
+            </p>
+
+            <div id="message"
+                 class="message"
+                 role="status"
+                 aria-live="polite"></div>
+
+            <form id="login-form">
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        id="email"
+                        type="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        id="password"
+                        type="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        maxlength="128"
+                        required>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Sign In
+                </button>
+
+            </form>
+
+            <p class="auth-footer">
+                Don't have an account?
+                <a href="/register">Register here</a>
+            </p>
+
+            <div class="notice">
+                Research use only.
+                Not a clinically validated
+                diagnostic application.
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        RetinaAI 2.0 &bull; Academic Research Platform
+    </footer>
+
+    <script src="/static/js/network.js"></script>
+    <script src="/static/js/auth.js"></script>
+
+</body>
+</html>

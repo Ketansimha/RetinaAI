@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Analysis History | RetinaAI</title>
+
+    <link rel="icon" href="/static/images/logo.svg">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <canvas id="network-background"
+            aria-hidden="true"></canvas>
+
+    <header class="navbar">
+
+        <a class="brand" href="/">
+            <img src="/static/images/logo.svg"
+                 alt="RetinaAI logo">
+            Retina<span>AI</span>
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/analysis">Image Analysis</a>
+
+            <a href="/research">Research Analytics</a>
+
+            <button id="logout-button"
+                    class="btn btn-outline">
+                Logout
+            </button>
+
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+
+            <div class="eyebrow">
+                RETINAAI PERSONAL WORKSPACE
+            </div>
+
+            <h1>My Analysis History</h1>
+
+            <p class="muted">
+                View and manage your saved retinal
+                image analyses.
+            </p>
+
+        </section>
+
+        <div class="notice">
+
+            Saved images remain in your account
+            until deleted.
+
+            Maximum storage: 10 analyses or
+            50 MiB per account.
+
+            Use non-identifiable research images only.
+
+        </div>
+
+        <div id="history-message"
+             class="message"
+             role="status"></div>
+
+        <section id="history-list"
+                 class="feature-grid"></section>
+
+        <div class="notice">
+            Research use only.
+            Predictions are not clinical diagnoses.
+        </div>
+
+    </main>
+
+    <footer>
+        RetinaAI 2.0 &bull; Academic Research Platform
+    </footer>
+
+    <script src="/static/js/network.js"></script>
+    <script src="/static/js/history.js"></script>
+
+</body>
+</html>

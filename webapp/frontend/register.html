@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Create Account | RetinaAI</title>
+
+    <link rel="icon" href="/static/images/logo.svg">
+    <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+    <canvas id="network-background"
+            aria-hidden="true"></canvas>
+
+    <header class="navbar">
+
+        <a class="brand" href="/">
+            <img src="/static/images/logo.svg"
+                 alt="RetinaAI logo">
+            Retina<span>AI</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/login">Sign In</a>
+        </nav>
+
+    </header>
+
+    <main class="auth-layout">
+
+        <section class="glass-card auth-card">
+
+            <div class="eyebrow">
+                JOIN RETINAAI
+            </div>
+
+            <h1>Create Account</h1>
+
+            <p class="muted">
+                Explore explainable retinal image
+                classification and research analytics.
+            </p>
+
+            <div id="message"
+                 class="message"
+                 role="status"
+                 aria-live="polite"></div>
+
+            <form id="register-form">
+
+                <div class="form-group">
+
+                    <label for="full-name">
+                        Full Name
+                    </label>
+
+                    <input
+                        id="full-name"
+                        type="text"
+                        placeholder="Enter your name"
+                        autocomplete="name"
+                        minlength="2"
+                        maxlength="100"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        id="email"
+                        type="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        id="password"
+                        type="password"
+                        placeholder="Minimum 12 characters"
+                        autocomplete="new-password"
+                        minlength="12"
+                        maxlength="128"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirm-password">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        id="confirm-password"
+                        type="password"
+                        placeholder="Re-enter your password"
+                        autocomplete="new-password"
+                        minlength="12"
+                        maxlength="128"
+                        required>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="auth-footer">
+                Already have an account?
+                <a href="/login">Sign in</a>
+            </p>
+
+            <div class="notice">
+                Academic research platform.
+                Not intended for medical diagnosis.
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        RetinaAI 2.0 &bull; Academic Research Platform
+    </footer>
+
+    <script src="/static/js/network.js"></script>
+    <script src="/static/js/auth.js"></script>
+
+</body>
+</html>
